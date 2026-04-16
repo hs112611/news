@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新湖國小兒童節系列活動：科學嘉年華、園遊會與跳蚤市場熱鬧登場</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0ea5e9;
+      --primary-dark: #0369a1;
+      --secondary: #84cc16;
+      --accent: #f59e0b;
+      --bg-base: #fcfcfd;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 2px 2px, #e2e8f0 1px, transparent 0);
+      background-size: 32px 32px;
+      color: var(--text-main);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      height: 8px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      width: 100%;
+    }
+
+    nav {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 1.25rem 5%;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    header.dynamic-header {
+      padding: 6rem 5% 10rem;
+      position: relative;
+      background: var(--white);
+      text-align: center;
+    }
+
+    .header-shape {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .header-shape svg {
+      position: relative;
+      display: block;
+      width: calc(150% + 1.3px);
+      height: 100px;
+    }
+
+    .header-shape .shape-fill {
+      fill: var(--bg-base);
+    }
+
+    .title-box {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background: var(--secondary);
+      color: white;
+      font-weight: 700;
+      border-radius: 4px;
+      margin-bottom: 2rem;
+      transform: skewX(-10deg);
+      letter-spacing: 1px;
+    }
+
+    .dynamic-header h1 {
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      color: var(--text-main);
+    }
+
+    .sub-title {
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .content-layout {
+      max-width: 1200px;
+      margin: -4rem auto 5rem;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 3rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    article.news-body {
+      background: var(--white);
+      padding: 4rem;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .article-meta {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .rich-content {
+      font-size: 1.15rem;
+    }
+
+    .rich-content p {
+      margin-bottom: 2rem;
+    }
+
+    .rich-content strong {
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--secondary);
+    }
+
+    .featured-quote {
+      margin: 4rem 0;
+      padding: 3rem;
+      background: var(--primary);
+      color: white;
+      border-radius: 0 50px 0 50px;
+      position: relative;
+    }
+
+    .featured-quote::before {
+      content: "“";
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-size: 8rem;
+      opacity: 0.2;
+      font-family: serif;
+    }
+
+    blockquote {
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.45;
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .cite-info {
+      text-align: right;
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .contact-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      border-top: 5px solid var(--primary);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    }
+
+    .sidebar-heading {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-info-block {
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-person {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-phone {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+    }
+
+    footer {
+      background: #020617;
+      color: #94a3b8;
+      padding: 4rem 5% 2rem;
+      text-align: center;
+    }
+
+    .footer-title {
+      color: var(--white);
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .content-layout {
+        grid-template-columns: 1fr;
+        margin-top: -3rem;
+      }
+      article.news-body {
+        padding: 2.5rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header.dynamic-header {
+        padding: 4rem 5% 8rem;
+      }
+      .article-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      blockquote {
+        font-size: 1.3rem;
+      }
+    }
+
+    .icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar"></div>
+
+  <nav>
+    <div class="brand">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      新湖國小校園新聞
+    </div>
+  </nav>
+
+  <header class="dynamic-header">
+    <div class="title-box">
+      <div class="badge">CHILDREN'S DAY</div>
+      <h1>學習與歡笑一起發光！<br>新湖國小兒童節系列活動熱鬧登場</h1>
+      <p class="sub-title">科學嘉年華 × 園遊會 × 跳蚤市場　打造孩子最難忘的節日回憶</p>
+    </div>
+    <div class="header-shape">
+      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" class="shape-fill"></path>
+      </svg>
+    </div>
+  </header>
+
+  <main class="content-layout">
+    <article class="news-body">
+      <div class="article-meta">
+        <span>發稿日期：114年4月1日</span>
+        <span>新聞來源：新湖國小訊</span>
+      </div>
+
+      <div class="rich-content">
+        <p><strong>【新湖國小訊】</strong>每年的兒童節，都是屬於孩子們的重要節日。新湖國小希望這一天不只是開心放假或收到禮物，更是一個能夠快樂學習、勇敢探索、留下美好回憶的特別日子。因此，學校於114年4月1日辦理兒童節系列活動，結合「科學嘉年華」、園遊會與跳蚤市場，透過遊戲、體驗與互動，陪伴學生在歡樂氣氛中感受學習的樂趣，讓整座校園充滿節慶活力與教育意義。</p>
+
+        <p>本次活動由學校團隊整體規劃，從課程精神、活動設計到現場布置，皆以「快樂學習、勇敢探索」為主軸，希望讓學生在屬於自己的節日裡，不只感受到被祝福、被重視，也能透過親身參與，拓展知識視野，培養主動學習與積極嘗試的態度。活動當天，校園內處處可見學生開心穿梭於各個場域，從科學體驗、攤位互動到物品交換，每一個角落都展現兒童節特有的熱鬧氛圍。</p>
+
+        <p>其中最受矚目的「科學嘉年華」，以生活中的科學現象與動手做實驗為核心，讓學生不再只是坐在教室裡聽講，而是透過實際觀察、動手操作與闖關挑戰，在互動中理解原理、在提問中發現答案。這樣的設計不僅提高學生對科學的興趣，也讓抽象的知識變得具體可感，進一步引導學生建立探究精神與解決問題的能力。</p>
+
+        <p>除了科學嘉年華之外，園遊會也成為本次活動的重要亮點。各班透過分工合作設置攤位，結合創意遊戲與趣味體驗，讓學生在參與過程中學習團隊合作、溝通表達與秩序管理。校園中不時傳來加油聲、歡笑聲與互動聲，呈現出孩子們在歡樂中學習、在實踐中成長的生動畫面。透過園遊會的多元設計，學生不僅享受節日氣氛，也在真實情境中累積寶貴的生活經驗。</p>
+
+        <p>另一項深具教育意涵的活動則是跳蚤市場。學校鼓勵學生將家中仍可使用的物品帶到校園進行分享、交換或義賣，藉由實際參與，體會物品再利用的價值，學習珍惜資源、減少浪費，並從中建立環保與永續的觀念。透過跳蚤市場，學生不僅學會整理與選擇，也從互動過程中理解分享、交換與尊重他人的重要性，讓兒童節活動不只是歡樂，更蘊含生活教育與品格教育的深層意義。</p>
+
+        <div class="featured-quote">
+          <blockquote>
+            「兒童節不只是屬於孩子的快樂節日，更是學校實踐教育理念的重要時刻。學校期待透過多元活動，讓學生在玩中學、做中學，培養探索世界的好奇心與面對未來的自信。」
+          </blockquote>
+          <div class="cite-info">— 新湖國小校長 柯幸宜</div>
+        </div>
+
+        <p>新湖國小校長柯幸宜表示，學校重視每一位孩子的學習感受與成長歷程，兒童節系列活動正是將課程理念、生活教育與節慶文化結合的重要實踐。透過科學嘉年華、園遊會與跳蚤市場的整合設計，學生能在真實情境中運用所學、與同儕合作互動，也在充滿溫度的校園氛圍中留下屬於童年的珍貴回憶。這不僅是一場節慶活動，更是一堂充滿啟發與感動的學習課程。</p>
+
+        <p>從活動現場可以看見，孩子們在一個個攤位前專注觀察、踴躍參與，在一次次嘗試中累積經驗，在一聲聲歡笑中建立自信。學校期盼，藉由這樣兼具趣味性、互動性與教育性的活動設計，讓兒童節成為學生心中難忘的一天，也讓學習不再侷限於課本與教室，而是延伸到整個校園生活之中，成為陪伴孩子成長的重要力量。</p>
+
+        <p>新湖國小表示，未來將持續以學生為中心，規劃更多結合課程、生活與節慶意涵的多元活動，營造更具啟發性與參與感的學習環境，讓每一位孩子都能在被看見、被鼓勵與被陪伴的歷程中，勇敢探索世界、快樂迎向成長。此次兒童節系列活動，不僅為校園注入滿滿活力，也再次展現學校以教育陪伴童年、以活動豐富學習的用心與實踐。</p>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="contact-card">
+        <div class="sidebar-heading">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l2.27-2.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          資料詳洽
+        </div>
+
+        <div class="contact-info-block">
+          <span class="contact-title">辦理處室 承辦人</span>
+          <div class="contact-person">請填寫承辦人姓名</div>
+          <div class="contact-phone">電話：（02）XXXX-XXXX #XXX</div>
+        </div>
+
+        <div class="contact-info-block">
+          <span class="contact-title">新聞聯絡人</span>
+          <div class="contact-person">請填寫聯絡人姓名</div>
+          <div class="contact-phone">電話：（02）XXXX-XXXX #XXX</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="footer-title">新湖國民小學</div>
+    <p>以多元學習活動陪伴孩子快樂成長、勇敢探索</p>
+    <div style="margin-top: 2rem; opacity: 0.5; font-size: 0.8rem;">
+      &copy; 114 新湖國小｜校園新聞稿網頁版
+    </div>
+  </footer>
+
+</body>
+</html>
